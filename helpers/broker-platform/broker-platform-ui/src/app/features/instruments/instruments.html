@@ -16,7 +16,7 @@
     } @else {
       <table class="table">
         <thead>
-          <tr><th></th><th>Ticker</th><th class="num">Last price</th><th></th></tr>
+          <tr><th></th><th>Ticker</th><th>Name</th><th class="num">Last price</th><th></th></tr>
         </thead>
         <tbody>
           @for (it of instruments(); track it.ticker) {
@@ -28,7 +28,11 @@
                   {{ isFavorite(it.ticker) ? '★' : '☆' }}
                 </button>
               </td>
-              <td class="mono">{{ it.ticker }}</td>
+              <td class="mono">
+                <img class="ticker-icon" [src]="'/img/instruments/' + it.ticker + '.png'" alt="" (error)="$any($event.target).remove()" />
+                {{ it.ticker }}
+              </td>
+              <td>{{ it.name ?? '—' }}</td>
               <td class="num mono">
                 {{ it.currentPrice !== null ? '$' + (it.currentPrice | number: '1.2-4') : '—' }}
               </td>

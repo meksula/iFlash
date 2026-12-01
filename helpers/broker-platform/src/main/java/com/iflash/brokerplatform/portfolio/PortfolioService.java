@@ -33,9 +33,11 @@ public class PortfolioService {
         Map<String, List<PositionLot>> lotsByTicker = positionLotRepository.findByUserIdOrderByPurchasedAtAscIdAsc(userId)
                                                                            .stream()
                                                                            .collect(Collectors.groupingBy(PositionLot::getTicker));
+        Map<String, String> names = instrumentNames();
         return positionRepository.findByUserIdAndQuantityGreaterThanOrderByTicker(userId, 0)
                                  .stream()
-                                 .map(position -> toHolding(position, lotsByTicker.getOrDefault(position.getTicker(), List.of())))
+                                 .map(position -> toHolding(position, names.get(position.getTicker()),
+                                         lotsByTicker.getOrDefault(position.getTicker(), List.of())))
                                  .toList();
     }
 
@@ -45,8 +47,16 @@ public class PortfolioService {
                        .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    private Holding toHolding(Position position, List<PositionLot> lots) {
-        return Holding.of(position.getTicker(), position.getQuantity(), currentPrice(position.getTicker()), lots);
+    private Holding toHolding(Position position, String name, List<PositionLot> lots) {
+        return Holding.of(position.getTicker(), name, position.getQuantity(), currentPrice(position.getTicker()), lots);
+    }
+
+    private Map<String, String> instrumentNames() {
+        try {
+            return api.instrumentNames();
+        } catch (RuntimeException e) {
+            return Map.of();
+        }
     }
 
     private BigDecimal currentPrice(String ticker) {

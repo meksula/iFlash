@@ -1,5 +1,4 @@
 import { Component, OnDestroy, OnInit, computed, inject, signal, viewChild } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
 import { Subscription, forkJoin, interval, startWith, switchMap } from 'rxjs';
 import { Api } from '../../core/api';
 import { Auth } from '../../core/auth';
@@ -14,7 +13,7 @@ import { TableSort } from './table-sort';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [NgTemplateOutlet, UsdPipe, PercentPipe, RelativeTimePipe, OrderDialog, ConfirmDialog, PriceChart],
+  imports: [UsdPipe, PercentPipe, RelativeTimePipe, OrderDialog, ConfirmDialog, PriceChart],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss',
 })
@@ -34,7 +33,7 @@ export class Dashboard implements OnInit, OnDestroy {
   readonly selected = signal<string | null>(null);
   readonly favoriteSort = new TableSort<FavoriteQuote>(
     {
-      name: () => null,
+      name: (quote) => quote.name,
       ticker: (quote) => quote.ticker,
       currentPrice: (quote) => quote.currentPrice,
       dailyChangePercent: (quote) => quote.dailyChangePercent,
@@ -43,7 +42,7 @@ export class Dashboard implements OnInit, OnDestroy {
   );
   readonly holdingSort = new TableSort<Holding>(
     {
-      name: () => null,
+      name: (holding) => holding.name,
       ticker: (holding) => holding.ticker,
       quantity: (holding) => holding.quantity,
       purchasePrice: (holding) => holding.purchasePrice,

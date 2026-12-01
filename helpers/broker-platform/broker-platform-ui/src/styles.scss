@@ -164,6 +164,7 @@ h1 { margin: 0 0 4px; font-size: 1.6rem; letter-spacing: -0.01em; }
 .table th, .table td { padding: 6px 10px; border-bottom: 1px solid var(--line); }
 .table th { text-align: left; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
 .table tbody tr:hover { background: var(--hover); }
+.table .ticker-icon { width: 20px; height: 20px; margin-right: 8px; vertical-align: middle; }
 .table.compact th, .table.compact td { padding: 4px 10px; font-size: 13px; }
 .empty { color: var(--muted); padding: 10px; margin: 0; }
 

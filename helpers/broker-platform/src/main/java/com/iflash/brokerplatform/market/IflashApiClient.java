@@ -7,6 +7,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /** Read/write client for the iFlash gateway-service (port 8080). */
 @Component
@@ -19,14 +21,23 @@ public class IflashApiClient {
     }
 
     public List<InstrumentDto> listInstruments() {
-        List<InstrumentReferenceDto> instruments = client.get()
-                                                         .uri("/api/v1/instrument")
-                                                         .retrieve()
-                                                         .body(new ParameterizedTypeReference<>() {
-                                                         });
-        return instruments.stream()
-                          .map(instrument -> new InstrumentDto(instrument.ticker(), instrument.name(), getPrice(instrument.ticker()).price()))
-                          .toList();
+        return referenceInstruments().stream()
+                                     .map(instrument -> new InstrumentDto(instrument.ticker(), instrument.name(), getPrice(instrument.ticker()).price()))
+                                     .toList();
+    }
+
+    public Map<String, String> instrumentNames() {
+        return referenceInstruments().stream()
+                                     .filter(instrument -> instrument.name() != null)
+                                     .collect(Collectors.toMap(InstrumentReferenceDto::ticker, InstrumentReferenceDto::name, (a, b) -> a));
+    }
+
+    private List<InstrumentReferenceDto> referenceInstruments() {
+        return client.get()
+                     .uri("/api/v1/instrument")
+                     .retrieve()
+                     .body(new ParameterizedTypeReference<>() {
+                     });
     }
 
     public PriceDto getPrice(String ticker) {

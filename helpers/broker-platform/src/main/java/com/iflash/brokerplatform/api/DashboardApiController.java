@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/dashboard")
@@ -25,7 +26,8 @@ class DashboardApiController {
     DashboardResponse dashboard(@CurrentUserId Long userId) {
         List<String> favoriteTickers = favoriteService.tickers(userId);
         try {
-            return new DashboardResponse(favoriteTickers.stream().map(market::quote).toList(), false);
+            Map<String, String> names = market.instrumentNames();
+            return new DashboardResponse(favoriteTickers.stream().map(ticker -> market.quote(ticker, names.get(ticker))).toList(), false);
         } catch (RuntimeException e) {
             return new DashboardResponse(favoriteTickers.stream().map(InstrumentQuote::unavailable).toList(), true);
         }

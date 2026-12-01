@@ -9,15 +9,15 @@ import java.time.Instant;
 import java.util.List;
 
 /** A position valued at the current market price. */
-public record Holding(String ticker, long quantity, BigDecimal purchasePrice, BigDecimal currentPrice,
+public record Holding(String ticker, String name, long quantity, BigDecimal purchasePrice, BigDecimal currentPrice,
                       BigDecimal marketValue, BigDecimal changePercent, List<Lot> lots) {
 
-    static Holding of(String ticker, long quantity, BigDecimal currentPrice, List<PositionLot> positionLots) {
+    static Holding of(String ticker, String name, long quantity, BigDecimal currentPrice, List<PositionLot> positionLots) {
         BigDecimal purchasePrice = averagePurchasePrice(positionLots);
         List<Lot> lots = positionLots.stream()
                                      .map(lot -> Lot.of(lot, currentPrice))
                                      .toList();
-        return new Holding(ticker, quantity, purchasePrice, currentPrice,
+        return new Holding(ticker, name, quantity, purchasePrice, currentPrice,
                 currentPrice.multiply(BigDecimal.valueOf(quantity)), PriceChange.percent(purchasePrice, currentPrice),
                 lots);
     }

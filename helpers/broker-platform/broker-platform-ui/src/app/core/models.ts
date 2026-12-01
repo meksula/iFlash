@@ -2,6 +2,7 @@
 
 export interface Instrument {
   ticker: string;
+  name: string | null;
   currentPrice: number | null;
 }
 
@@ -19,6 +20,7 @@ export interface Me {
 
 export interface FavoriteQuote {
   ticker: string;
+  name: string | null;
   currentPrice: number | null;
   dailyChangePercent: number | null;
 }
@@ -59,6 +61,7 @@ export interface Lot {
 
 export interface Holding {
   ticker: string;
+  name: string | null;
   quantity: number;
   purchasePrice: number | null;
   currentPrice: number;

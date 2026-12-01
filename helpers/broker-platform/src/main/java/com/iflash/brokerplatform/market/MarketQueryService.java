@@ -34,10 +34,14 @@ public class MarketQueryService {
         return api.getPrice(ticker);
     }
 
-    public InstrumentQuote quote(String ticker) {
+    public Map<String, String> instrumentNames() {
+        return api.instrumentNames();
+    }
+
+    public InstrumentQuote quote(String ticker, String name) {
         PriceDto price = price(ticker);
         BigDecimal currentPrice = price == null ? null : price.price();
-        return new InstrumentQuote(ticker, currentPrice, PriceChange.percent(previousClose(ticker), currentPrice));
+        return new InstrumentQuote(ticker, name, currentPrice, PriceChange.percent(previousClose(ticker), currentPrice));
     }
 
     public List<ChartPoint> quotes(String ticker) {
