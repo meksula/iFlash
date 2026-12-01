@@ -135,6 +135,7 @@ h1 { margin: 0 0 4px; }
 .table th { text-align: left; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); }
 .table tbody tr:hover { background: rgba(255, 122, 26, 0.06); }
 .table.compact th, .table.compact td { padding: 5px 10px; font-size: 0.86rem; }
+.ticker-icon { width: 22px; height: 22px; margin-right: 10px; vertical-align: middle; }
 .empty { color: var(--muted); padding: 8px 2px; }
 
 /* ---------- Buttons ---------- */
@@ -197,6 +198,7 @@ label { display: block; font-size: 0.82rem; color: var(--muted); margin: 12px 0 
 /* ---------- Instrument page ---------- */
 .instrument-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
 .instrument-head h1 { font-size: 2rem; }
+.instrument-head h1 .ticker-icon { width: 36px; height: 36px; }
 .live-price { font-size: 1.4rem; font-weight: 700; color: var(--gold-300); }
 .instrument-head-actions { display: flex; align-items: center; gap: 14px; }
 .pill { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 0.85rem; }

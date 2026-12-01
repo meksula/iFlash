@@ -35,7 +35,7 @@
             </thead>
             <tbody>
             <tr th:each="fav : ${favorites}">
-                <td class="mono" th:text="${fav.ticker}">AAA</td>
+                <td class="mono" th:insert="~{fragments :: tickerLabel(${fav.ticker})}">AAA</td>
                 <td class="num mono" th:attr="data-price-ticker=${fav.ticker}"
                     th:text="${fav.currentPrice != null} ? '$' + ${#numbers.formatDecimal(fav.currentPrice, 1, 'COMMA', 4, 'POINT')} : '—'">—</td>
                 <td class="num">
