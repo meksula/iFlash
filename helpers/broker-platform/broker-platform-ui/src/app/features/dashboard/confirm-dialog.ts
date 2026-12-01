@@ -18,7 +18,7 @@ import { isBackdropPress } from './dialog-backdrop';
       padding: 16px;
       border: none;
       border-top: 3px solid var(--sell-fill);
-      border-radius: 0;
+      border-radius: var(--radius);
       background: var(--surface);
       color: var(--ink);
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);

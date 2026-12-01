@@ -64,14 +64,18 @@ export class PriceChart implements AfterViewInit, OnDestroy {
       localization: { locale: 'en-US' },
       layout: {
         background: { type: ColorType.Solid, color: 'transparent' },
-        textColor: '#8593ad',
+        textColor: '#7d8ba5',
         fontFamily: '"Helvetica Neue", Helvetica, Arial, sans-serif',
         fontSize: 11,
         attributionLogo: false,
       },
-      grid: { vertLines: { color: '#17233a' }, horzLines: { color: '#17233a' } },
-      rightPriceScale: { borderColor: '#26344f' },
-      timeScale: { borderColor: '#26344f', timeVisible: true, secondsVisible: false },
+      grid: { vertLines: { visible: false }, horzLines: { color: '#2a3549' } },
+      crosshair: {
+        vertLine: { color: '#3d9bf5', labelBackgroundColor: '#3d9bf5' },
+        horzLine: { color: '#3d9bf5', labelBackgroundColor: '#3d9bf5' },
+      },
+      rightPriceScale: { borderColor: '#2a3549' },
+      timeScale: { borderColor: '#2a3549', timeVisible: true, secondsVisible: false },
     });
     this.series = this.chart.addSeries(CandlestickSeries, {
       upColor: '#2fc48c',

@@ -58,18 +58,22 @@ export class Instrument implements OnInit, AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     this.chart = createChart(this.chartEl().nativeElement, {
       autoSize: true,
-      layout: { background: { type: ColorType.Solid, color: 'transparent' }, textColor: '#b09a8a' },
+      layout: { background: { type: ColorType.Solid, color: 'transparent' }, textColor: '#7d8ba5' },
       grid: {
-        vertLines: { color: 'rgba(255,173,92,0.06)' },
-        horzLines: { color: 'rgba(255,173,92,0.06)' },
+        vertLines: { visible: false },
+        horzLines: { color: '#2a3549' },
       },
-      rightPriceScale: { borderColor: 'rgba(255,173,92,0.18)' },
-      timeScale: { borderColor: 'rgba(255,173,92,0.18)', timeVisible: true, secondsVisible: false },
+      crosshair: {
+        vertLine: { color: '#3d9bf5', labelBackgroundColor: '#3d9bf5' },
+        horzLine: { color: '#3d9bf5', labelBackgroundColor: '#3d9bf5' },
+      },
+      rightPriceScale: { borderColor: '#2a3549' },
+      timeScale: { borderColor: '#2a3549', timeVisible: true, secondsVisible: false },
     });
     this.series = this.chart.addSeries(AreaSeries, {
-      lineColor: '#ff7a1a',
-      topColor: 'rgba(255,106,26,0.35)',
-      bottomColor: 'rgba(255,106,26,0.02)',
+      lineColor: '#3d9bf5',
+      topColor: 'rgba(61,155,245,0.4)',
+      bottomColor: 'rgba(61,155,245,0.02)',
       lineWidth: 2,
     });
     this.loadChart();
