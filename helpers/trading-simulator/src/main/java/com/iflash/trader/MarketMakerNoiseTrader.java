@@ -2,6 +2,7 @@ package com.iflash.trader;
 
 import com.iflash.toolkit.ApiToolkit;
 import com.iflash.toolkit.FinancialInstrumentInfo;
+import com.iflash.toolkit.OrderBookSnapshotResponse;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -30,6 +31,8 @@ public class MarketMakerNoiseTrader implements Trader {
     private static final double MAX_SPREAD = 0.018; // 1.8% — safely within the engine's ±15% corridor
     private static final double CROSS_PROBABILITY = 0.6;
     private static final int MAX_CROSS_SIZE = 6;
+    private static final int MAX_BAND_VOLUME = 50;
+    private static final int BOOK_SNAPSHOT_SIZE = 100;
 
     private final String name;
     private final ApiToolkit apiToolkit;
@@ -63,8 +66,12 @@ public class MarketMakerNoiseTrader implements Trader {
         String ticker = instrument.ticker();
 
         // Rest passive liquidity on both sides.
-        apiToolkit.placeLimitOrder("BID", ticker, 1 + RANDOM.nextInt(MAX_QUOTE_SIZE), bid);
-        apiToolkit.placeLimitOrder("ASK", ticker, 1 + RANDOM.nextInt(MAX_QUOTE_SIZE), ask);
+        if (bandVolume(ticker, "BID", "DESC", mid) < MAX_BAND_VOLUME) {
+            apiToolkit.placeLimitOrder("BID", ticker, 1 + RANDOM.nextInt(MAX_QUOTE_SIZE), bid);
+        }
+        if (bandVolume(ticker, "ASK", "ASC", mid) < MAX_BAND_VOLUME) {
+            apiToolkit.placeLimitOrder("ASK", ticker, 1 + RANDOM.nextInt(MAX_QUOTE_SIZE), ask);
+        }
 
         // Occasionally take liquidity to generate a real transaction -> the price moves.
         if (RANDOM.nextDouble() < CROSS_PROBABILITY) {
@@ -72,6 +79,21 @@ public class MarketMakerNoiseTrader implements Trader {
             apiToolkit.placeMarketOrder(side, ticker, 1 + RANDOM.nextInt(MAX_CROSS_SIZE));
         }
         log.info("[{}] quoted {} bid={} ask={}", name, ticker, bid, ask);
+    }
+
+    private long bandVolume(String ticker, String orderDirection, String bestFirst, double mid) {
+        ApiToolkit.ApiResponse<OrderBookSnapshotResponse> response = apiToolkit.getOrderBook(ticker, 0, BOOK_SNAPSHOT_SIZE, bestFirst, orderDirection);
+        if (response.getHttpStatus() != 200 || response.getResponseBody() == null || response.getResponseBody().data() == null
+                || response.getResponseBody().data().getElements() == null) {
+            return 0;
+        }
+        return response.getResponseBody()
+                       .data()
+                       .getElements()
+                       .stream()
+                       .filter(entry -> Math.abs(entry.price().doubleValue() / mid - 1.0) <= MAX_SPREAD)
+                       .mapToLong(OrderBookSnapshotResponse.OrderBookEntry::volume)
+                       .sum();
     }
 
     private double round2(double value) {
