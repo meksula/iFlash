@@ -18,7 +18,7 @@ class InstrumentController {
     @GetMapping
     Flux<FinancialInstrumentInfo> getInstruments() {
         return Flux.defer(() -> Flux.fromIterable(financialInstrumentRepository.findAllInitialOrderedByTicker()))
-                   .map(financialInstrumentInitial -> new FinancialInstrumentInfo(financialInstrumentInitial.ticker(), financialInstrumentInitial.price()))
+                   .map(financialInstrumentInitial -> new FinancialInstrumentInfo(financialInstrumentInitial.ticker(), financialInstrumentInitial.name(), financialInstrumentInitial.price()))
                    .subscribeOn(Schedulers.boundedElastic());
     }
 }

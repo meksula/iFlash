@@ -9,8 +9,10 @@ import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 @Slf4j
@@ -54,12 +56,20 @@ public class FinancialInstrumentDataLoader {
     }
 
     private void saveEntities(Set<FinancialInstrumentInitial> financialInstrumentInitialSet) {
-        Set<String> existingTickers = financialInstrumentRepository.findAllTickers();
+        Map<String, FinancialInstrumentEntity> existingEntities = financialInstrumentRepository.findAll().stream()
+                .collect(Collectors.toMap(FinancialInstrumentEntity::getTicker, Function.identity()));
         Set<FinancialInstrumentEntity> financialInstrumentEntities = financialInstrumentInitialSet.stream()
-                .filter(financialInstrumentInitial -> !existingTickers.contains(financialInstrumentInitial.ticker()))
-                .map(financialInstrumentInitial -> FinancialInstrumentEntity.createNew(financialInstrumentInitial.ticker(), financialInstrumentInitial.price()))
+                .map(financialInstrumentInitial -> toEntity(financialInstrumentInitial, existingEntities.get(financialInstrumentInitial.ticker())))
                 .collect(Collectors.toSet());
 
         financialInstrumentRepository.saveAll(financialInstrumentEntities);
+    }
+
+    private FinancialInstrumentEntity toEntity(FinancialInstrumentInitial financialInstrumentInitial, FinancialInstrumentEntity existingEntity) {
+        if (existingEntity == null) {
+            return FinancialInstrumentEntity.createNew(financialInstrumentInitial.ticker(), financialInstrumentInitial.name(), financialInstrumentInitial.price());
+        }
+        existingEntity.setName(financialInstrumentInitial.name());
+        return existingEntity;
     }
 }

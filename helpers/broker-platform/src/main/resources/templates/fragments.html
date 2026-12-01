@@ -38,5 +38,10 @@
     </div>
 </div>
 
+<th:block th:fragment="tickerLabel(ticker)">
+    <img class="ticker-icon" th:src="@{'/img/instruments/' + ${ticker} + '.png'}" alt="" onerror="this.remove()"/>
+    <span th:text="${ticker}">AAA</span>
+</th:block>
+
 </body>
 </html>

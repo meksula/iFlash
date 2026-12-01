@@ -15,7 +15,7 @@ Lp,ticker,name,price
 14,DIS,Walt Disney Co (The),109.19
 15,PYPL,PayPal Holdings Inc.,69.84
 16,MA,Mastercard Incorporated,557.48
-17,PFE,Pharmaceuticals Inc.,24.78
+17,PFE,Pfizer Inc.,24.78
 18,KO,Coca-Cola Co,67.04
 19,PEP,PepsiCo Inc.,150.08
 20,MRK,Merck & Co Inc,85.99
@@ -76,7 +76,7 @@ Lp,ticker,name,price
 76,DIS,Walt Disney Co (The),109.19
 77,PYPL,PayPal Holdings Inc.,69.84
 78,MA,Mastercard Incorporated,557.48
-79,PFE,Pharmaceuticals Inc.,24.78
+79,PFE,Pfizer Inc.,24.78
 80,KO,Coca-Cola Co,67.04
 81,PEP,PepsiCo Inc.,150.08
 82,MRK,Merck & Co Inc,85.99

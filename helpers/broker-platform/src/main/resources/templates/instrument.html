@@ -9,7 +9,7 @@
 
     <section class="instrument-head">
         <div>
-            <h1 class="mono" th:text="${ticker}">AAA</h1>
+            <h1 class="mono" th:insert="~{fragments :: tickerLabel(${ticker})}">AAA</h1>
             <span class="live-price mono" id="live-price"
                   th:text="${price != null} ? '$' + ${#numbers.formatDecimal(price, 1, 'COMMA', 4, 'POINT')} : '—'">—</span>
         </div>

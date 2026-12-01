@@ -34,7 +34,7 @@ class DashboardController {
 
         Map<String, BigDecimal> prices = priceIndex(model);
         List<InstrumentDto> favorites = favoriteTickers.stream()
-                                                       .map(ticker -> new InstrumentDto(ticker, prices.get(ticker)))
+                                                       .map(ticker -> new InstrumentDto(ticker, null, prices.get(ticker)))
                                                        .toList();
         model.addAttribute("favorites", favorites);
         return "dashboard";

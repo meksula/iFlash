@@ -29,15 +29,18 @@ class FinancialInstrumentEntity {
     @Column(nullable = false, unique = true, updatable = false)
     private String ticker;
 
+    private String name;
+
     @Column(nullable = false, precision = 19, scale = 4)
     private BigDecimal initialPrice;
 
     @Version
     private Long version;
 
-    public static FinancialInstrumentEntity createNew(String ticker, BigDecimal initialPrice) {
+    public static FinancialInstrumentEntity createNew(String ticker, String name, BigDecimal initialPrice) {
         return FinancialInstrumentEntity.builder()
                 .ticker(ticker)
+                .name(name)
                 .initialPrice(initialPrice)
                 .build();
     }

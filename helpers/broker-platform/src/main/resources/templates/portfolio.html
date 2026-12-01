@@ -31,7 +31,7 @@
             </thead>
             <tbody>
             <tr th:each="h : ${holdings}">
-                <td class="mono" th:text="${h.ticker}">AAA</td>
+                <td class="mono" th:insert="~{fragments :: tickerLabel(${h.ticker})}">AAA</td>
                 <td class="num mono" th:text="${h.quantity}">0</td>
                 <td class="num mono" th:text="'$' + ${#numbers.formatDecimal(h.currentPrice, 1, 'COMMA', 4, 'POINT')}">$0</td>
                 <td class="num mono" th:text="'$' + ${#numbers.formatDecimal(h.marketValue, 1, 'COMMA', 2, 'POINT')}">$0</td>
@@ -51,7 +51,7 @@
             <tbody>
             <tr th:each="t : ${trades}">
                 <td class="muted small" th:text="${#temporals.format(t.createdAt, 'yyyy-MM-dd HH:mm:ss', 'Europe/Warsaw')}">—</td>
-                <td class="mono" th:text="${t.ticker}">AAA</td>
+                <td class="mono" th:insert="~{fragments :: tickerLabel(${t.ticker})}">AAA</td>
                 <td><span th:class="${t.direction == 'BID'} ? 'tag tag-buy' : 'tag tag-sell'"
                           th:text="${t.direction == 'BID'} ? 'BUY' : 'SELL'">BUY</span></td>
                 <td class="mono small" th:text="${t.orderType}">MARKET</td>

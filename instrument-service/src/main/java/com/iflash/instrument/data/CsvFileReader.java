@@ -29,9 +29,10 @@ public class CsvFileReader {
                 }
                 String[] parts = line.split(",");
                 String ticker = parts[1].trim();
+                String name = parts[2].trim();
                 String price = parts[3].trim();
 
-                companies.add(new FinancialInstrumentInitial(ticker, new BigDecimal(price)));
+                companies.add(new FinancialInstrumentInitial(ticker, name, new BigDecimal(price)));
             }
         } catch (IOException e) {
             throw new RuntimeException(e);

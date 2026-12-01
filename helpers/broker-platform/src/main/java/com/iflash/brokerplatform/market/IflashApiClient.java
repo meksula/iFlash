@@ -25,7 +25,7 @@ public class IflashApiClient {
                                                          .body(new ParameterizedTypeReference<>() {
                                                          });
         return instruments.stream()
-                          .map(instrument -> new InstrumentDto(instrument.ticker(), getPrice(instrument.ticker()).price()))
+                          .map(instrument -> new InstrumentDto(instrument.ticker(), instrument.name(), getPrice(instrument.ticker()).price()))
                           .toList();
     }
 
